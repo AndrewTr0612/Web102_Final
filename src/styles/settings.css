@@ -1,0 +1,280 @@
+/* Settings Modal & Dropdown Styles */
+
+.settings-overlay {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(8px);
+  z-index: 9998;
+}
+
+.settings-container {
+  position: fixed;
+  top: 4.5rem; /* Below navbar (64px + 8px gap) */
+  right: 1.5rem;
+  z-index: 9999;
+  animation: slideDown 0.3s ease-out;
+}
+
+.settings-panel {
+  width: 20rem;
+  max-height: 85vh;
+  border-radius: 1.5rem;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+  overflow: hidden;
+}
+
+.settings-panel.theme-light {
+  background-color: white;
+  color: #111827;
+}
+
+.settings-panel.theme-dark {
+  background-color: #1f2937;
+  color: white;
+}
+
+.settings-header {
+  background: linear-gradient(to right, #4f46e5, #7c3aed, #ec4899);
+  color: white;
+  padding: 1rem;
+}
+
+.settings-header-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.settings-title {
+  font-size: 1.25rem;
+  font-weight: 900;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.settings-close-button {
+  color: white;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  border-radius: 50%;
+  width: 2rem;
+  height: 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.2s;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.settings-close-button:hover {
+  background-color: rgba(255, 255, 255, 0.3);
+}
+
+.settings-content {
+  padding: 1rem;
+  max-height: calc(85vh - 140px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.settings-section {
+  margin-bottom: 1rem;
+}
+
+.settings-section-title {
+  font-size: 0.875rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.025em;
+  margin-bottom: 0.75rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.settings-theme-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.5rem;
+}
+
+.settings-theme-button {
+  padding: 0.75rem;
+  border-radius: 0.75rem;
+  border: 2px solid;
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 0.875rem;
+  transition: all 0.2s;
+}
+
+.settings-theme-button.selected {
+  border-color: #2563eb;
+  background-color: #3b82f6;
+  color: white;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+  transform: scale(1.05);
+}
+
+.settings-theme-button.theme-light {
+  border-color: #d1d5db;
+  background-color: white;
+  color: #111827;
+}
+
+.settings-theme-button.theme-light:hover {
+  background-color: #dbeafe;
+}
+
+.settings-theme-button.theme-dark {
+  border-color: #4b5563;
+  background-color: #374151;
+  color: white;
+}
+
+.settings-theme-button.theme-dark:hover {
+  background-color: #4b5563;
+}
+
+.settings-toggle-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem;
+  border-radius: 0.75rem;
+  border: 2px solid;
+  margin-bottom: 0.5rem;
+  transition: box-shadow 0.2s;
+}
+
+.settings-toggle-item:hover {
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+.settings-toggle-item.theme-light {
+  background-color: white;
+  border-color: #d1d5db;
+}
+
+.settings-toggle-item.theme-dark {
+  background-color: #374151;
+  border-color: #4b5563;
+}
+
+.settings-toggle-info {
+  flex: 1;
+  padding-right: 0.75rem;
+}
+
+.settings-toggle-label {
+  font-size: 0.875rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.settings-toggle-description {
+  font-size: 0.75rem;
+  margin-top: 0.25rem;
+  line-height: 1.25;
+}
+
+.settings-toggle-description.theme-light {
+  color: #4b5563;
+}
+
+.settings-toggle-description.theme-dark {
+  color: #d1d5db;
+}
+
+.settings-toggle-switch {
+  position: relative;
+  display: inline-flex;
+  height: 2rem;
+  width: 3.5rem;
+  align-items: center;
+  border-radius: 9999px;
+  transition: background-color 0.3s;
+  flex-shrink: 0;
+  cursor: pointer;
+  border: none;
+}
+
+.settings-toggle-switch.active {
+  background-color: #3b82f6;
+}
+
+.settings-toggle-switch.inactive.theme-light {
+  background-color: #d1d5db;
+}
+
+.settings-toggle-switch.inactive.theme-dark {
+  background-color: #4b5563;
+}
+
+.settings-toggle-knob {
+  display: inline-block;
+  height: 1.5rem;
+  width: 1.5rem;
+  border-radius: 9999px;
+  background-color: white;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s;
+}
+
+.settings-toggle-knob.active {
+  transform: translateX(1.75rem);
+}
+
+.settings-toggle-knob.inactive {
+  transform: translateX(0.25rem);
+}
+
+.settings-footer {
+  padding: 1rem;
+  border-top: 1px solid;
+}
+
+.settings-footer.theme-light {
+  background-color: #f9fafb;
+  border-color: #e5e7eb;
+}
+
+.settings-footer.theme-dark {
+  background-color: #111827;
+  border-color: #374151;
+}
+
+.settings-done-button {
+  width: 100%;
+  background: linear-gradient(to right, #4f46e5, #7c3aed, #ec4899);
+  color: white;
+  border: none;
+  cursor: pointer;
+  padding: 0.75rem 1rem;
+  border-radius: 0.75rem;
+  font-weight: 900;
+  font-size: 0.875rem;
+  text-transform: uppercase;
+  letter-spacing: 0.025em;
+  transition: box-shadow 0.2s;
+}
+
+.settings-done-button:hover {
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+}
+
+/* Animations */
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

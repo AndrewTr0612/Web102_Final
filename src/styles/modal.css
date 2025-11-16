@@ -1,0 +1,169 @@
+/* Modal Styles - Blog Design */
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.8);
+  backdrop-filter: blur(8px);
+  z-index: 9998;
+}
+
+.modal-container {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  z-index: 9999;
+}
+
+.modal-content {
+  background: white;
+  border-radius: 1.5rem;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.4);
+  width: 90%;
+  max-width: 500px;
+  padding: 3rem 2rem;
+  position: relative;
+  animation: modalFadeIn 0.4s ease-out;
+  box-sizing: border-box;
+}
+
+.modal-close-button {
+  position: absolute;
+  top: 1.5rem;
+  right: 1.5rem;
+  color: #9ca3af;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  border-radius: 50%;
+  width: 3rem;
+  height: 3rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.75rem;
+  font-weight: 700;
+  transition: all 0.3s;
+}
+
+.modal-close-button:hover {
+  color: #1f2937;
+  background-color: #f3f4f6;
+  transform: rotate(90deg);
+}
+
+.modal-title {
+  font-size: 2.5rem;
+  font-weight: 900;
+  text-align: center;
+  margin-bottom: 0.75rem;
+  color: #111827;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.modal-description {
+  color: #4b5563;
+  text-align: center;
+  margin-bottom: 2rem;
+  font-size: 1.15rem;
+  line-height: 1.6;
+}
+
+.modal-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  width: 100%;
+}
+
+.modal-input {
+  width: 100%;
+  padding: 1rem 1.25rem;
+  border: 2px solid #d1d5db;
+  border-radius: 0.75rem;
+  font-size: 1.15rem;
+  transition: all 0.3s;
+  font-weight: 500;
+  background: #f9fafb;
+  color: #1f2937;
+  box-sizing: border-box;
+}
+
+.modal-input::placeholder {
+  color: #9ca3af;
+  font-weight: 400;
+}
+
+.modal-input:hover {
+  border-color: #9ca3af;
+  background: white;
+}
+
+.modal-input:focus {
+  outline: none;
+  border-color: #667eea;
+  background: white;
+  box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.15);
+}
+
+.modal-submit-button {
+  width: 100%;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border: none;
+  cursor: pointer;
+  padding: 1rem;
+  border-radius: 0.75rem;
+  font-weight: 800;
+  font-size: 1.15rem;
+  transition: all 0.3s;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.modal-submit-button:hover {
+  box-shadow: 0 15px 30px rgba(102, 126, 234, 0.4);
+  transform: translateY(-2px);
+}
+
+/* Animation */
+@keyframes modalFadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95) translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* Dark theme overrides */
+[data-theme="dark"] .modal-content {
+  background-color: #1f2937;
+}
+
+[data-theme="dark"] .modal-title {
+  color: #f9fafb;
+}
+
+[data-theme="dark"] .modal-description {
+  color: #d1d5db;
+}
+
+[data-theme="dark"] .modal-input {
+  background-color: #374151;
+  border-color: #4b5563;
+  color: white;
+}
+
+[data-theme="dark"] .modal-close-button:hover {
+  color: #f9fafb;
+  background-color: #374151;
+}
